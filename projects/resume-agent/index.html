@@ -78,6 +78,7 @@
           <ul class="cs-tags reveal"><li class="chip chip-accent">Case study</li><li class="chip">AI agent</li><li class="chip">2026</li></ul>
           <h1 class="cs-title reveal" style="--d:1">Resume Tailoring Agent</h1>
           <p class="cs-dek reveal" style="--d:2">A Claude Code skill that maps your real experience to a job description, rewrites the wording for the role, and keeps the result truthful and on one page.</p>
+          <div class="cs-actions reveal"><a class="btn btn-primary" href="#example">Try the sample workflow</a></div>
           <dl class="cs-meta reveal" style="--d:3">
             <div><dt>Role</dt><dd>Creator (solo project)</dd></div>
             <div><dt>Timeline</dt><dd>May 2026 – present</dd></div>
@@ -134,7 +135,7 @@
       <div class="cs-body">
         <div class="wrap">
           <section class="cs-section">
-            <header class="reveal"><p class="eyebrow">01</p><h2>The problem</h2></header>
+            <header class="reveal"><h2>The problem</h2></header>
             <div class="cs-content reveal">
               <p class="lead">Similar roles describe the same skills in different words, so job seekers end up rewriting the same resume for every application.</p>
               <p>Doing it by hand takes time. Generic AI rewriting is faster but creates new problems: it runs past one page, blurs the line between what you did and what sounds good, and you have to remember an exact tool name to use it.</p>
@@ -142,7 +143,7 @@
             </div>
           </section>
           <section class="cs-section">
-            <header class="reveal"><p class="eyebrow">02</p><h2>How it works</h2></header>
+            <header class="reveal"><h2>How it works</h2></header>
             <div class="cs-content reveal">
               <ol class="flow">
                 <li><b>Resume + job</b><span>Start from your existing resume and the target job description.</span></li>
@@ -154,8 +155,42 @@
               <p class="caption">The two highlighted steps are the guardrails that make the output trustworthy.</p>
             </div>
           </section>
+          <section class="cs-section" id="example">
+            <header class="reveal"><h2>Try the sample workflow</h2></header>
+            <div class="cs-content reveal" data-resume-demo>
+              <p>This in-browser example uses a fictional résumé and job description. It matches job requirements to existing evidence and shows how a fixed space budget affects the output.</p>
+              <div class="compare demo-inputs">
+                <div class="compare-card">
+                  <h3>Sample résumé</h3>
+                  <ul>
+                    <li data-demo-evidence="python" data-demo-rewrite="Automated weekly inventory reporting with Python, reducing preparation time from 45 to 15 minutes.">Built a Python script that generated the weekly inventory report. Prep time went from 45 minutes to 15.</li>
+                    <li data-demo-evidence="sql" data-demo-rewrite="Validated customer imports with SQL duplicate checks.">Wrote SQL queries to check new customer records for duplicates before importing them.</li>
+                    <li data-demo-evidence="events">Helped coordinate check-in for four community events.</li>
+                  </ul>
+                </div>
+                <div class="compare-card">
+                  <h3>Job description</h3>
+                  <p>Junior Data Analyst</p>
+                  <ul>
+                    <li data-demo-requirement="python">Automate recurring reports with Python</li>
+                    <li data-demo-requirement="sql">Use SQL to check data quality</li>
+                    <li data-demo-requirement="aws">Familiarity with AWS</li>
+                  </ul>
+                </div>
+              </div>
+              <button class="btn btn-primary demo-run" type="button" data-demo-run aria-controls="tailored-example" hidden>Tailor sample</button>
+              <div class="compare-card demo-result" id="tailored-example" data-demo-result tabindex="-1" hidden>
+                <h3>Tailored experience</h3>
+                <ul data-demo-bullets></ul>
+                <p data-demo-summary></p>
+                <p data-demo-followup></p>
+              </div>
+              <noscript><p>The two matching examples are the Python reporting and SQL data-quality bullets. AWS would need confirmation before adding it.</p></noscript>
+            </div>
+          </section>
+
           <section class="cs-section">
-            <header class="reveal"><p class="eyebrow">03</p><h2>Same facts, different story</h2></header>
+            <header class="reveal"><h2>Same facts, different story</h2></header>
             <div class="cs-content reveal">
               <p>Here's what tailoring looks like in practice: two real bullets from my own resumes, describing the same project for two different roles.</p>
               <div class="compare">
@@ -172,7 +207,7 @@
             </div>
           </section>
           <section class="cs-section">
-            <header class="reveal"><p class="eyebrow">04</p><h2>Shaped by testing</h2></header>
+            <header class="reveal"><h2>Shaped by testing</h2></header>
             <div class="cs-content reveal">
               <p>I used it on my own applications first, then shared it with peers. Two problems showed up quickly, and each one became a feature:</p>
               <div class="cards cards-2">
@@ -183,7 +218,7 @@
             </div>
           </section>
           <section class="cs-section">
-            <header class="reveal"><p class="eyebrow">05</p><h2>What's next</h2></header>
+            <header class="reveal"><h2>What's next</h2></header>
             <div class="cs-content reveal">
               <ul>
                 <li>Confirm facts with the user, in a structured way, before rewriting.</li>
@@ -195,7 +230,7 @@
             </div>
           </section>
           <section class="cs-section">
-            <header class="reveal"><p class="eyebrow">06</p><h2>What I learned</h2></header>
+            <header class="reveal"><h2>What I learned</h2></header>
             <div class="cs-content reveal">
               <p class="callout">Find a real problem, build quickly, test with real users, then <em>iterate on the constraints</em>.</p>
               <p>Both of the most important changes, the one-page budget and plain-language triggers, came from watching people use the tool, not from my first design.</p>

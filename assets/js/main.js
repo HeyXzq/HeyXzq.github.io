@@ -116,6 +116,49 @@
     });
   }
 
+  // Portfolio resume printing and the sample tailoring workflow.
+  document.querySelectorAll("[data-print]").forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener("click", function () { window.print(); });
+  });
+
+  document.querySelectorAll("[data-resume-demo]").forEach(function (demo) {
+    var button = demo.querySelector("[data-demo-run]");
+    var result = demo.querySelector("[data-demo-result]");
+    var bullets = demo.querySelector("[data-demo-bullets]");
+    var summary = demo.querySelector("[data-demo-summary]");
+    var followup = demo.querySelector("[data-demo-followup]");
+    var requirements = Array.from(demo.querySelectorAll("[data-demo-requirement]"));
+    var evidence = new Map(Array.from(demo.querySelectorAll("[data-demo-evidence]"), function (item) {
+      return [item.dataset.demoEvidence, item];
+    }));
+    var bulletLimit = 2;
+
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      var selected = requirements.map(function (item) {
+        return evidence.get(item.dataset.demoRequirement);
+      }).filter(Boolean).slice(0, bulletLimit);
+      var needsConfirmation = requirements.filter(function (item) {
+        return !evidence.has(item.dataset.demoRequirement);
+      });
+
+      bullets.replaceChildren();
+      selected.forEach(function (item) {
+        var bullet = document.createElement("li");
+        bullet.textContent = item.dataset.demoRewrite || item.textContent;
+        bullets.appendChild(bullet);
+      });
+      summary.textContent = selected.length + " supported bullets · " + bulletLimit + "-bullet budget for this section";
+      followup.hidden = needsConfirmation.length === 0;
+      followup.textContent = "Confirm before adding — " + needsConfirmation.map(function (item) {
+        return item.textContent;
+      }).join(", ");
+      result.hidden = false;
+      result.focus();
+    });
+  });
+
   // Footer year -------------------------------------------------------------
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());

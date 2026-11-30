@@ -563,6 +563,21 @@ button { font: inherit; color: inherit; }
 .cover .art { width: 100%; height: 100%; transition: transform 0.8s var(--ease); }
 .project-card:hover .cover .art { transform: scale(1.035); }
 
+.research-cover { display: grid; place-items: center; padding: clamp(16px, 5vw, 46px); }
+.research-cover-languages {
+  width: min(100%, 380px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.research-cover-languages > div { padding: clamp(12px, 2.3vw, 20px); }
+.research-cover-languages > div + div { border-top: 1px solid var(--line); }
+.research-cover-languages dt { color: var(--accent-ink); font-size: 13px; font-weight: 600; }
+.research-cover-languages dd { margin: 4px 0 0; font-size: clamp(17px, 2.4vw, 25px); font-weight: 650; }
+
 .tint-indigo { --cover-bg: var(--cv-indigo); }
 .tint-sky { --cover-bg: var(--cv-sky); }
 .tint-green { --cover-bg: var(--cv-green); }
@@ -917,6 +932,12 @@ button { font: inherit; color: inherit; }
 .compare-card .eyebrow { display: block; margin-bottom: 12px; color: var(--accent-ink); }
 .compare-card.alt .eyebrow { color: var(--accent-2); }
 .compare-card p { margin: 0; color: var(--ink); font-size: 15.5px; line-height: 1.7; }
+.demo-inputs h3, .demo-result h3 { margin: 0 0 10px; font-size: 17px; }
+.demo-inputs ul, .demo-result ul { margin: 10px 0 0; padding-left: 20px; color: var(--ink-2); }
+.demo-inputs li + li, .demo-result li + li { margin-top: 8px; }
+.demo-run, .demo-result { margin-top: 16px; }
+.demo-run[hidden], .resume-actions [hidden] { display: none; }
+.demo-result p { margin-top: 12px; color: var(--ink-2); }
 mark {
   padding: 1px 4px;
   border-radius: 5px;
@@ -1330,7 +1351,33 @@ mark {
   .cs-meta { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Public resume / CV */
+.resume-actions, .resume-sheet { max-width: 800px; }
+.resume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 24px; }
+.resume-sheet { margin-bottom: 56px; }
+.resume-header { margin-bottom: 28px; }
+.resume-header h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.08; letter-spacing: -0.04em; }
+.resume-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+.resume-links a, .resume-entry h3 a { color: var(--accent-ink); }
+.resume-section { margin-top: 24px; }
+.resume-section h2 { padding-bottom: 5px; border-bottom: 1px solid var(--line-strong); font-size: 19px; }
+.resume-entry { margin-top: 12px; }
+.resume-entry-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.resume-entry h3 { font-size: inherit; font-weight: 650; }
+.resume-entry-title p { color: var(--muted); }
+.resume-sheet p { margin: 2px 0; }
+
+@page portfolio-resume { margin: 14mm; }
 @media print {
   .site-nav, .theme-toggle, .note { display: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .resume-page { page: portfolio-resume; background: white; color: #111; color-scheme: light; font-size: 10.5pt; line-height: 1.32; }
+  .resume-actions, .resume-page .skip-link { display: none; }
+  .resume-sheet { width: auto; max-width: none; margin: 0; }
+  .resume-header { margin-bottom: 14px; }
+  .resume-header h1 { font-size: 25pt; }
+  .resume-sheet a, .resume-entry-title p { color: #111; }
+  .resume-section { margin-top: 13px; }
+  .resume-section h2 { font-size: 13pt; border-color: #888; }
+  .resume-entry { margin-top: 7px; break-inside: avoid; }
 }
